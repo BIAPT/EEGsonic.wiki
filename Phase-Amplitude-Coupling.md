@@ -168,3 +168,19 @@ I then filter the modulogram before returning it:
     modulogram = modulogram + 1;
 ```
 ## OSC Output and Format
+The message string sent to the OSC receivers is constructed as follows:
+
+`osc_base_string = "/phase_amplitude_coupling/";`
+
+Then I add the ratio peak through part of the message for the frontal region and the parietal region
+```
+rpt_frontal_osc = osc_base_string + "rpt_frontal " + num2str(rpt_frontal);
+rpt_parietal_osc = osc_base_string + "rpt_parietal " + num2str(rpt_parietal);
+```
+Meaning that the messages would look like this:
+
+/phase_amplitude_coupling/rpt_frontal X1
+
+/phase_amplitude_coupling/rpt_parietal X2
+
+Where X1 and X2 are both floating points numbers.
