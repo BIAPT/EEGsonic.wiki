@@ -83,4 +83,5 @@ for i = 1:number_channels
 end
 ```
 So for channels number 1 we will get : /sensor_1/spectral_power_ratio/
+
 I then construct a message for ratio ... TODO
