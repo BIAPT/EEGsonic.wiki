@@ -73,3 +73,14 @@ ratio_alpha_theta = avg_spectrum_alpha./avg_spectrum_theta;
 ```
 
 ratio_beta_alpha and ratio_alpha_theta are then both a 128x1 vector. This is will be the input for the OSC receivers
+
+## OSC Output and Format
+The OSC message is constructed as follows for each channels:
+```
+%% Create Base string
+for i = 1:number_channels
+   osc_base_string(i) = "/sensor_"+num2str(i)+"/spectral_power_ratio/";
+end
+```
+So for channels number 1 we will get : /sensor_1/spectral_power_ratio/
+I then construct a message for ratio ... TODO
