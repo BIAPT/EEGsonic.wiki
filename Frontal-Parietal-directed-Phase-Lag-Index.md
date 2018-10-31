@@ -13,7 +13,7 @@ Same instructions as fp_wpli, but using dPLI instead of PLI.  Same output to OSC
 > Average surrogate-corrected frontoparietal PLI values for all midline electrodes, and lateral electrodes.  Output these two values to OSC every 10 seconds. 
  
 ## Input Processing
-
+![](https://github.com/BIAPT/EEGsonic/blob/master/media/fp_dpli.png)
 ## Algorithm Implementation
 
 ## OSC Output and Format
