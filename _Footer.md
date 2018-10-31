@@ -1,0 +1,1 @@
+If there is an issue with EEGsonic please do notify us [here](https://github.com/BIAPT/EEGsonic/issues)!
