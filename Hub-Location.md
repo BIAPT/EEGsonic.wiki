@@ -7,7 +7,7 @@ This feature will only be possible to calculate with the EGI amplifier (e.g. 128
 Every 30 seconds, output the average location (check with Florian how he wants this – MNI coordinates?) of the highest degree node to OSC.
 
 ## Input Processing
-
+![](https://github.com/BIAPT/EEGsonic/blob/master/media/hub_location.png)
 ## Algorithm Implementation
 
 ## OSC Output and Format
