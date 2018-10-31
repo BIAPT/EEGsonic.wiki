@@ -6,7 +6,7 @@ Implementation
 Using a 10-second window of EEG, for frontal (Fp1, Fp2, F3, F4 and Fz) and posterior (P3, P4, Pz, O1, O2 and Oz) for both EGI and DSI-24 headset, calculate PE for each channel.  Average over all frontal channels and all parietal channels. Output these values to OSC every 10 seconds.  
 
 ## Input Processing
-
+![](https://github.com/BIAPT/EEGsonic/blob/master/media/permutation_entropy.png)
 ## Algorithm Implementation
 
 ## OSC Output and Format
