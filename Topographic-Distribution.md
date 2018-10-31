@@ -38,3 +38,13 @@ ratio_front_back = frontal_avg/posterior_avg;
 ```
 This singular value is then given as the input for the OSC receivers
 ## OSC Output and Format
+The OSC message is constructed as follow:
+```
+osc_base_string = "/topographic_distribution/ratio_front_back ";
+ratio_front_back_osc = osc_base_string + num2str(ratio_front_back);
+```
+Meaning that the full message will always be of the form:
+
+/topographic_distribution/ratio_front_back X
+
+Where X is a floating point number.
