@@ -84,4 +84,27 @@ end
 ```
 So for channels number 1 we will get : /sensor_1/spectral_power_ratio/
 
-I then construct a message for ratio ... TODO
+I then construct a message for ratio beta alpha:
+```
+%% Beta/Alpha to OSC
+   for i = 1:number_channels
+   ratio_beta_alpha_osc(i) = osc_base_string(i) + "ratio_beta_alpha " + num2str(ratio_beta_alpha(i));
+end
+```
+and for the ratio alpha theta:
+```
+%% Alpha/Theta to OSC
+for i = 1:number_channels
+    ratio_alpha_theta_osc(i) = osc_base_string(i) + "ratio_alpha_theta " + num2str(ratio_alpha_theta(i));
+end
+```
+
+the final osc message for channel 1 would be: 
+
+/sensor_1/spectral_power_ratio/ratio_beta_alpha X1
+
+/sensor_1/spectral_power_ratio/ratio_alpha_theta X2
+
+where X1 and X2 is some floating point number.
+
+Each of these messages are then sent as a float individually to the OSC receivers.
