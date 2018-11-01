@@ -44,5 +44,77 @@ Finally I average the midline and lateral channels respectively.
 These two singular values will then be outputed to the OSC receivers
 
 ## Algorithm Implementation (low level)
+The high level code is calling upon the wpli function to calculate the weighted pli. 
+### Weighted Phase Lag Index
+This function header looks like this:
+```
+[corrected_wpli] = wpli(eeg_data,eeg_info,parameters)
+```
+In a first step I setup the variables I need for the calculations:
+```
+%% Seting up variables
+    number_surrogates = parameters.number_surrogates;
+    number_channels = size(eeg_data,1);
+   
+    surrogates_wpli = zeros(number_surrogates,number_channels,number_channels);
+    eeg_data = eeg_data';
+```
+Then I calculated the uncorrected wPLI with the function w_PhaseLagIndex:
+```
+%% Calculate wPLI
+    uncorrected_wpli = w_PhaseLagIndex(eeg_data); % uncorrected
+    uncorrected_wpli(isnan(uncorrected_wpli)) = 0; %Have to do this otherwise NaN break the code 
+```
+After that I generate a number of surrogates wPLI using the w_PhaseLagIndex_surrogate function:
+```
+%% Generate Surrogates
+    for index = 1:number_surrogates
+        surrogates_wpli(index,:,:) = w_PhaseLagIndex_surrogate(eeg_data);
+    end
+```
+Finally I acquire and return the corrected wPLI using the get_corrected_wpli function that follows:
+```
+%% Correct the wPLI (either by substracting or doing a p test)
+    corrected_wpli = get_corrected_wpli(uncorrected_wpli,surrogates_wpli,parameters);
+```
+### Get Corrected Weighted Phase Lag Index
+The function header looks like this:
+```
+[corrected_wpli] = get_corrected_wpli(uncorrected_wpli,surrogates_wpli,parameters)
+```
+This function is divided into two flow; either the user wants to correct the wPLI with p values or with a simple substraction. This is given by parameters.is_surrogates.
+```
+    is_surrogates = parameters.is_surrogates;
+```
+Once this is known we enterr the if statements:
+```
+    if(is_surrogates)
+      ***DO P VALUES THRESHOLDING***
+    else
+        % Here we simply substract the surrogates wPLI from the uncorrected
+        % wPLi
+        corrected_wpli = uncorrected_wpli - squeeze(mean(surrogates_wpli,1));
+        corrected_wpli(corrected_wpli<0) = 0;
+    end
+```
+For clarity I removed the code in the if statement and will present it now. We test each cell in the uncorrected matrix with the X surrogates by using signrank. If the p value is smaller than our threshold then we set this part of the matrix to be the uncorrected wPLI - the median of the uncorrected wPLI. Otherwise we leave that cell to 0.:
+```
+p_value = parameters.p_value;
+            %Here we compare the calculated dPLI versus the surrogate
+            %and test for significance
 
+            corrected_wpli = zeros(size(uncorrected_wpli));
+            for m = 1:length(uncorrected_wpli)
+                for n = 1:length(uncorrected_wpli)
+                    test = surrogates_wpli(:,m,n);
+                    p = signrank(test, uncorrected_wpli(m,n));       
+                    if p < p_value
+                        if uncorrected_wpli(m,n) - median(test) > 0 %Special case to make sure no PLI is below 0
+                            corrected_wpli(m,n) = uncorrected_wpli(m,n) - median(test);
+                        end
+                    end          
+                end
+            end
+
+```
 ## OSC Output and Format
