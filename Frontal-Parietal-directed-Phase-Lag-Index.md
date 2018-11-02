@@ -15,7 +15,37 @@ Same instructions as fp_wpli, but using dPLI instead of PLI.  Same output to OSC
 > Average surrogate-corrected frontoparietal PLI values for all midline electrodes, and lateral electrodes.  Output these two values to OSC every 10 seconds. 
  
 ## Input Processing
+This analysis technique is highly similar to the frontoparietal_wPLI one. For a detailed over view please see here: [fp_wpli](https://github.com/BIAPT/EEGsonic/wiki/Frontal-Parietal-weighted-Phase-Lag-Index).
+The window size,the channels for the midline/lateral channels and the inputs for the surrogates (number and p values) are all variable. There is also a surrogate data analysis switch that will either do p values testing (switch ticked) or only do a subtraction of the surrogates.
+
 ![](https://github.com/BIAPT/EEGsonic/blob/master/media/fp_dpli.png)
-## Algorithm Implementation
+## Algorithm Implementation (high level)
+The analysis technique header looks like this:
+```
+[avg_dpli_midline,avg_dpli_lateral] = fp_dpli(eeg_data,eeg_info,parameters,midline_mask,lateral_mask)
+```
+where midline and lateral mask are boolean masks used to select only the relevant channels.
+Both avg_dpli values are singular and will serve as the input for the OSC receivers.
+
+In a first step I use the masks to select only the right channels:
+```
+%% Use the boolean mask to get relevant data
+    midline_eeg = eeg_data(midline_mask == 1,:);
+    lateral_eeg = eeg_data(lateral_mask == 1,:);
+```
+Then I calculate the dPLI for the midline and lateral channels:
+```
+%% Calculate dPLI
+    midline_dpli = dpli(midline_eeg,eeg_info,parameters);
+    lateral_dpli = dpli(lateral_eeg,eeg_info,parameters);
+```
+I finally average the values and return from this function:
+```
+%% Calculate the average for the midline and lateral electrodes
+    avg_dpli_midline = mean2(midline_dpli);
+    avg_dpli_lateral = mean2(lateral_dpli);
+```
+
+### Algorithm Implementation (low level)
 
 ## OSC Output and Format
