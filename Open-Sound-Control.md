@@ -56,11 +56,11 @@ The function that send the message is [send_fp_wpli](https://github.com/BIAPT/EE
 The structure of the message is a vector of size three with the first element being the base address, the second element being a float representing the average wPLI for the midline electrode and the last element being a float representing the average wPLI for the lateral electrodes.
 
 The message looks like this:
-- **fp_wpli_midline_and_lateral, (float midline), (float latera)**
+- **fp_wpli_midline_and_lateral, (float midline), (float lateral)**
 ## Frontal Parietal directed Phase Lag Index
 The function that send the message is [send_fp_dpli](https://github.com/BIAPT/EEGsonic/blob/master/app/src/osc/send_fp_dpli.m)
 
 The structure of the message is a vector of size three with the first element being the base address, the second element being a float representing the average dPLI for the midline electrode and the last element being a float representing the average dPLI for the lateral electrodes.
 
 The message looks like this:
-- **fp_dpli_midline_and_lateral, (float midline), (float latera)**
+- **fp_dpli_midline_and_lateral, (float midline), (float lateral)**
