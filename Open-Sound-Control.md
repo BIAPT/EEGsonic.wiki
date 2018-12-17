@@ -38,7 +38,29 @@ The message looks like this:
 - **permutation_entropy_frontal_and_parietal, (float of permutation entropy frontal), (float of permutation entropy parietal)**
 
 ## Hub Location
+The function that send the message is [send_hub_location](https://github.com/BIAPT/EEGsonic/blob/master/app/src/osc/send_hub_location.m)
+
+The message that is sent in this function comes in two part depending if the hub graph is required:
+1) hub location index
+2) hub node graph
+
+The structure of the first message is a vector of size two containing the base address followed by the index of the highest degree node. The structure of the second message is a vector of size 1 + 3*(number of connection of highest degree node).
+
+The messages looks like this:
+1) **hub_location, (int index)**
+2) **hub_location_graph, (int index of highest degree node), (int index of 1st connecting node), (float weight of the connection), ..., (int index of highest degree node), (int index of nth connecting node), (float weight of that connection)**
 
 ## Frontal Parietal weighted Phase Lag Index
+The function that send the message is [send_fp_wpli](https://github.com/BIAPT/EEGsonic/blob/master/app/src/osc/send_fp_wpli.m)
 
+The structure of the message is a vector of size three with the first element being the base address, the second element being a float representing the average wPLI for the midline electrode and the last element being a float representing the average wPLI for the lateral electrodes.
+
+The message looks like this:
+- **fp_wpli_midline_and_lateral, (float midline), (float latera)**
 ## Frontal Parietal directed Phase Lag Index
+The function that send the message is [send_fp_dpli](https://github.com/BIAPT/EEGsonic/blob/master/app/src/osc/send_fp_dpli.m)
+
+The structure of the message is a vector of size three with the first element being the base address, the second element being a float representing the average dPLI for the midline electrode and the last element being a float representing the average dPLI for the lateral electrodes.
+
+The message looks like this:
+- **fp_dpli_midline_and_lateral, (float midline), (float latera)**
