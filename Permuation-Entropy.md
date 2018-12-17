@@ -44,20 +44,3 @@ Average the permutation entropy and return from the function:
 ``` 
 ### Algorithm Implementation (low level)
 The function that calculate the permutation entropy is [permutation_entropy_mv](https://github.com/BIAPT/EEGsonic/blob/master/app/lib/EEGsonic_functions/features/helper/permutation_entropy_mv.m), which in turns uses [delayRecons](https://github.com/BIAPT/EEGsonic/blob/master/app/lib/EEGsonic_functions/features/helper/delayRecons.m).
-## OSC Output and Format
-The base string for the OSC message looks like this:
-```
-    osc_base_string = "/permutation_entropy/";
-```
-Which is then used to create the  frontal and posterior message:
-```
-    avg_pe_frontal_osc = osc_base_string + "avg_pe_frontal " + num2str(avg_pe_frontal);
-    avg_pe_parietal_osc = osc_base_string + "avg_pe_parietal " + num2str(avg_pe_parietal);
-```
-The resulting message will look like this:
-
-/permutation_entropy/avg_pe_frontal X1
-
-/permutation_entropy/avg_pe_parietal X2
-
-Where X1 and X2 are both floating point numbers
