@@ -117,20 +117,3 @@ For clarity I removed the code in the if statement and will present it now. We t
             end
 
 ```
-## OSC Output and Format
-The base message for the OSC receivers is the following:
-```
-osc_base_string = "/fp_wpli/";
-```
-Then we append the singular values for the midline and lateral wPLI:
-```
-    avg_pli_midline_osc = osc_base_string + "avg_pli_midline " + num2str(avg_pli_midline);
-    avg_pli_lateral_osc = osc_base_string + "avg_pli_lateral " + num2str(avg_pli_lateral);
-```
-This translate to the following two messages:
-
-/fp_wpli/avg_pli_midline X1
-
-/fp_wpli/avg_pli_lateral X2
-
-Where X1 and X2 are both floating point numbers.
