@@ -146,21 +146,3 @@ The DO SOMETHING part was left out for clarity and will be discussed here. If we
             end
 ```
 The corrected dPLI will then be returned to the dPLI function which will return to the fp_wpli function.
-## OSC Output and Format
-The OSC message for dPLI is very similar than the one for wPLI. 
-The base message for the OSC receivers is the following:
-```
-osc_base_string = "/fp_dpli/";
-```
-Then we append the singular values for the midline and lateral wPLI:
-```
-    avg_dpli_midline_osc = osc_base_string + "avg_dpli_midline " + num2str(avg_dpli_midline);
-    avg_dpli_lateral_osc = osc_base_string + "avg_dpli_lateral " + num2str(avg_dpli_lateral);
-```
-This translate to the following two messages:
-
-/fp_dpli/avg_dpli_midline X1
-
-/fp_dpli/avg_dpli_lateral X2
-
-Where X1 and X2 are both floating point numbers.
