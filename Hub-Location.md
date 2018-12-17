@@ -45,14 +45,4 @@ We then find and return the index of the channel with the highest degree:
 %% Find the channel with the highest degree
     [~,hd_channel_index] = max(channels_degree);
 ```
-## OSC Output and Format
-This analysis technique allows us to, from the index, output coordinate in different format. Currently only the Cartesian format is supported, but you can propose a new format by raising an [issue](https://github.com/BIAPT/EEGsonic/issues).
-
-### Cartesian
-The message string will look like this:
-```
-    osc_base_string = "/hub_location/coordinate ";
-    coordinate_osc = osc_base_string + coordinate[0] + " " + coordinate[1] + " " + coordinate[2]; 
-```
-which will give : /hub_location/coordinate X Y Z
     
