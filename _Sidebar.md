@@ -2,6 +2,10 @@
     <summary>About EEGsonic</summary>
 
 * [EEGsonic](https://github.com/BIAPT/EEGsonic/wiki)
+* [Documentation Viewer](https://github.com/BIAPT/EEGsonic/wiki/Documentation-Viewer)
+* [EEG Converter](https://github.com/BIAPT/EEGsonic/wiki/Converter)
+* [Headset Viewer](https://github.com/BIAPT/EEGsonic/wiki/Headset-Viewer)
+* [Replayer](https://github.com/BIAPT/EEGsonic/wiki/Replayer)
 
 </details>
 
