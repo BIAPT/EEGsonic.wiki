@@ -1,7 +1,7 @@
 <details>
     <summary>About EEGsonic</summary>
 
-* [Home](https://github.com/BIAPT/EEGsonic/wiki)
+* [EEGsonic](https://github.com/BIAPT/EEGsonic/wiki)
 
 </details>
 
