@@ -6,7 +6,7 @@
 * [EEG Converter](https://github.com/BIAPT/EEGsonic/wiki/Converter)
 * [Headset Viewer](https://github.com/BIAPT/EEGsonic/wiki/Headset-Viewer)
 * [Replayer](https://github.com/BIAPT/EEGsonic/wiki/Replayer)
-
+* [Saving Preset](https://github.com/BIAPT/EEGsonic/wiki/Saving-Preset)
 </details>
 
 <details>
