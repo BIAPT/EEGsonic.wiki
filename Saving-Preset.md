@@ -1,0 +1,5 @@
+# Saving your Presets
+After you have entered the parameters for your experiment and want to save it for later use, you can save the state of the whole application by saving the presets. To do so you need to go into the file tab and click on Save Preset. When you are ready to load back the previous experiment application state you can click on load preset and load the file back. The file is saved as a .MAT file and can be checked on Matlab directly. One thing to note is that everything is saved when clicking on Save Preset, including your choice of analysis techniques and your parameters.
+
+## Why should you save your presets?
+The app is configured to save its internal state at any given time. Any change in your preset will be saved directly into the application memory and will be permanent on the next time you open the app. To not lose some important preset for an experiment it is therefore advised to save them when you are satisfied with them and to load them back in when needed.
